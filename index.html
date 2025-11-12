@@ -1,0 +1,396 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mama Lina's Quality — Cakes & Sweet Treats</title>
+  <meta name="description" content="Lina's Cafe — handcrafted cakes, cupcakes, and desserts. Order online for pickup or delivery.">  <!-- Google Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#f6a4c6; /* soft rose */
+      --accent-2:#ffdd8a; /* soft gold */
+      --muted:#93a0b3;
+      --glass: rgba(255,255,255,0.06);
+      --radius:18px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#071022 0%, #0b1220 45%, #0f1724 100%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:64px;
+    }
+
+    /* Container */
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;letter-spacing:0.6px}
+    .logo .tag{font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a.cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#111;padding:10px 14px;border-radius:12px;text-decoration:none}
+
+    /* Mobile menu */
+    .menu-toggle{display:none;background:transparent;border:0;color:var(--muted)}
+
+    /* Hero */
+    .hero{
+      margin-top:26px;
+      background: linear-gradient(140deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1600&auto=format&fit=crop&sat=-30') center/cover no-repeat;
+      border-radius:var(--radius);
+      padding:48px;
+      display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;
+      box-shadow: 0 8px 30px rgba(2,8,23,0.6);
+    }
+    .hero h1{font-family:'Playfair Display',serif;font-size:44px;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .actions{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#111}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .card-order{background:var(--card);padding:22px;border-radius:14px}
+    .price{font-size:28px;font-weight:700;margin:0}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Menu grid */
+    .section{margin-top:34px}
+    .section h2{font-family:'Playfair Display',serif;font-size:26px;margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+      padding:14px;border-radius:14px;backdrop-filter: blur(6px);
+      display:flex;flex-direction:column;gap:10px;overflow:hidden
+    }
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+    .card h3{margin:0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px}
+
+    /* Testimonials */
+    .testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+    .quote{background:var(--glass);padding:16px;border-radius:12px}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{grid-column:1/3;min-height:120px}
+    .submit{grid-column:1/3}
+
+    footer{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+      .menu-toggle{display:block}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+      .gallery img{height:100px}
+    }
+
+    /* tiny helper */
+    .muted{color:var(--muted)}
+
+  </style></head>
+<body>
+  <!-- Audio player with controls -->
+    <audio controls>
+        <!-- Replace 'song.mp3' with your actual file path -->
+        <source src="MamaLina.mp3" type="audio/mpeg">
+        <source src="MamaLina.mp3" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Optional: Autoplay and loop -->
+    <!-- <audio src="song.mp3" autoplay loop></audio> -->
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="6" fill="url(#g)" />
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#f6a4c6" />
+              <stop offset="1" stop-color="#ffdd8a" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div class="brand">Mama Lina's Cafe</div>
+          <div class="tag">Cakes • Cupcakes • Celebrations</div>
+        </div>
+      </div><nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="cta">Order Now</a>
+  </nav>
+
+  <button class="menu-toggle" aria-label="Open menu">☰</button>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Sweet moments start here — Mama Lina's Cafe</h1>
+      <p>Handcrafted cakes made with love. Classic flavors, custom designs, and same-day pickup for those special moments. Taste the joy of Lina's signature recipes.</p>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order a Cake</button>
+        <button class="btn btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+      </div>
+      <div style="margin-top:18px;color:var(--muted);font-size:13px">
+        <strong>Opening Hours:</strong> Mon–Sat 8:00 — 19:00 &nbsp;•&nbsp; Pickup & Delivery
+      </div>
+    </div>
+
+    <aside class="card-order" aria-label="Quick order">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="small">Featured</div>
+          <p class="price">Red Velvet Celebration</p>
+        </div>
+        <div style="text-align:right">
+          <div class="small">From</div>
+          <div style="font-weight:800;font-size:20px">$25</div>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" style="flex:1" onclick="openOrderModal('Red Velvet Celebration',25)">Order Now</button>
+        <button class="btn btn-outline" style="flex:1">Call: +1 555 123 456</button>
+      </div>
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">Custom sizes, gluten-free & vegan options available. Tell us your cake size and theme.</div>
+    </aside>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="section" aria-labelledby="menu-title">
+    <h2 id="menu-title">Our Menu — Cakes & Treats</h2>
+    <div class="grid" role="list">
+      <article class="card" role="listitem">
+        <img src="Cake8.jpg" alt="Classic Chocolate Cake">
+        <h3>Classic Chocolate</h3>
+        <p class="muted">Rich chocolate layers, chocolate ganache, handmade decorations.</p>
+        <div class="row">
+          <div class="muted">From $20</div>
+          <button class="btn btn-primary" onclick="openOrderModal('Classic Chocolate',20)">Order</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Cake7.jpg" alt="Red Velvet Cake">
+        <h3>Red Velvet</h3>
+        <p class="muted">Velvety layers with cream cheese frosting. Elegant and classic.</p>
+        <div class="row">
+          <div class="muted">From $25</div>
+          <button class="btn btn-primary" onclick="openOrderModal('Red Velvet',25)">Order</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Cake9.jpg" alt="Vanilla Celebration Cake">
+        <h3>Vanilla Celebration</h3>
+        <p class="muted">Light vanilla sponge, seasonal fruit garnish, perfect for birthdays.</p>
+        <div class="row">
+          <div class="muted">From $22</div>
+          <button class="btn btn-primary" onclick="openOrderModal('Vanilla Celebration',22)">Order</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Cake9.jpeg" alt="Cupcakes">
+        <h3>Assorted Cupcakes</h3>
+        <p class="muted">Box of 6 — variety of flavors and toppings, customizable.</p>
+        <div class="row">
+          <div class="muted">From $12</div>
+          <button class="btn btn-primary" onclick="openOrderModal('Assorted Cupcakes',12)">Order</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Cake10.jpeg" alt="Cheesecake">
+        <h3>Cheesecake Slice</h3>
+        <p class="muted">Creamy cheesecake with a buttery crust. Seasonal toppings available.</p>
+        <div class="row">
+          <div class="muted">From $6</div>
+          <button class="btn btn-primary" onclick="openOrderModal('Cheesecake Slice',6)">Order</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Cake11.jpeg" alt="Vegan Cake">
+        <h3>Vegan & Gluten-Free</h3>
+        <p class="muted">Specialty cakes for dietary preferences — lovingly made.</p>
+        <div class="row">
+          <div class="muted">From $28</div>
+          <button class="btn btn-primary" onclick="openOrderModal('Vegan & Gluten-Free',28)">Order</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Gallery — A peek at our creations</h2>
+    <div class="gallery" role="list">
+      <img src="Cake1.jpg" alt="Cake 1">
+      <img src="Cake2.jpg" alt="Cake 2">
+      <img src="Cake3.jpg" alt="Cake 3">
+      <img src="Cake4.jpg" alt="Cake 4">
+      <img src="Cake5.jpg" alt="Cake 5">
+      <img src="Cake6.jpg" alt="Cake 6">
+    </div>
+  </section>
+
+  <!-- About & Testimonials -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <h2 id="about-title">About Mama Lina's Cafe</h2>
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+      <div>
+        <p class="muted">Mama Lina's Cafe began as a small kitchen dream and turned into a cozy spot where celebrations are baked daily. We focus on fresh, premium ingredients, custom designs, and friendly service. Whether it's a wedding, birthday, or a last-minute sweet craving — we've got you.</p>
+        <ul style="margin:12px 0 0;color:var(--muted)">
+          <li>Custom celebration cakes</li>
+          <li>Private catering for small events</li>
+          <li>Dietary-friendly options (vegan / gluten-free)</li>
+        </ul>
+      </div>
+
+      <aside>
+        <h3 style="margin:0 0 8px">What customers say</h3>
+        <div class="testi">
+          <div class="quote">"The red velvet cake from Mama Lina's made my sister's party unforgettable — flawless taste and decorations!" — <strong>Sarah M.</strong></div>
+          <div class="quote">"Friendly staff and quick delivery. I order cupcakes every month." — <strong>Jordan P.</strong></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Contact / Order Form -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title">Order & Contact</h2>
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+      <div>
+        <form id="order" onsubmit="submitOrder(event)">
+          <input type="text" id="name" name="name" placeholder="Your full name" required>
+          <input type="tel" id="phone" name="phone" placeholder="Phone number" required>
+          <input type="text" id="cake" name="cake" placeholder="Cake / Item (e.g. Red Velvet - 8in)" required>
+          <input type="date" id="date" name="date" required>
+          <textarea id="notes" name="notes" placeholder="Decoration notes, pickup/delivery address, allergies..."></textarea>
+          <div class="submit"><button class="btn btn-primary" type="submit">Send Order</button></div>
+        </form>
+        <div id="status" style="margin-top:12px;color:var(--muted)"></div>
+      </div>
+
+      <aside style="background:var(--card);padding:14px;border-radius:12px">
+        <h4 style="margin:0 0 8px">Visit Us</h4>
+        <div class="muted">123 Sweet Lane, Flavor Town</div>
+        <div style="margin-top:10px"><strong>Phone:</strong>+255 786 912 250</div>
+        <div style="margin-top:6px"><strong>Email:</strong> <a href="mailto:order@linascafe.example" style="color:inherit">order@linascafe.example</a></div>
+        <div style="margin-top:10px;color:var(--muted)">Follow us: Instagram • Facebook • TikTok</div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="muted">© <span id="year"></span> Mama Lina's Cafe — Made with ❤️</div>
+  <div class="muted">Freddie Designed — Mama Lina's Kitchen</div>
+</footer>
+
+  </div>  <!-- Order Modal (simple) -->  <div id="modal" role="dialog" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);background:rgba(2,6,12,0.6);z-index:60">
+    <div style="background:var(--card);padding:18px;border-radius:16px;max-width:520px;width:94%">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+        <div>
+          <div style="font-weight:800" id="modal-title">Order</div>
+          <div id="modal-sub" style="color:var(--muted);font-size:13px;margin-top:4px">Quick details</div>
+        </div>
+        <button style="background:transparent;border:0;color:var(--muted);font-size:20px" onclick="closeModal()">✕</button>
+      </div><form onsubmit="confirmOrder(event)" style="margin-top:12px;display:grid;gap:8px">
+    <input id="m-name" placeholder="Your name" required>
+    <input id="m-phone" placeholder="Phone" required>
+    <input id="m-item" readonly>
+    <div style="display:flex;gap:8px">
+      <input id="m-qty" type="number" min="1" value="1" style="flex:1">
+      <input id="m-price" readonly style="width:120px;text-align:right">
+    </div>
+    <textarea id="m-notes" placeholder="Notes (flavor, theme, delivery)"></textarea>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" type="submit">Place Order</button>
+      <button class="btn btn-outline" type="button" onclick="closeModal()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+  </div>  <script>
+    // small interactive features
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openOrderModal(name,price){
+      document.getElementById('modal').style.display='flex';
+      document.getElementById('modal').setAttribute('aria-hidden','false');
+      document.getElementById('modal-title').textContent = 'Order — ' + name;
+      document.getElementById('modal-sub').textContent = 'Starting from $' + price + ' — fill your details to place order.';
+      document.getElementById('m-item').value = name;
+      document.getElementById('m-price').value = '$' + price;
+      document.getElementById('m-qty').value = 1;
+    }
+    function closeModal(){
+      document.getElementById('modal').style.display='none';
+      document.getElementById('modal').setAttribute('aria-hidden','true');
+    }
+
+    function confirmOrder(e){
+      e.preventDefault();
+      // Grab values (in a real site you'd send to server)
+      const name = document.getElementById('m-name').value;
+      const phone = document.getElementById('m-phone').value;
+      const item = document.getElementById('m-item').value;
+      const qty = document.getElementById('m-qty').value;
+      const price = document.getElementById('m-price').value;
+
+      // show simple confirmation
+      closeModal();
+      document.getElementById('status').textContent = `Thanks ${name}! Your order for ${qty}× ${item} (${price}) was received. We'll contact you at ${phone}.`;
+      // Optionally, push to form for export
+      document.getElementById('order').reset();
+    }
+
+    function submitOrder(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const cake = document.getElementById('cake').value;
+      document.getElementById('status').textContent = `Thanks ${name}! We got your order for ${cake}. We'll reach you at ${phone}.`;
+      document.getElementById('order').reset();
+    }
+
+    // mobile menu quick
+    document.querySelector('.menu-toggle').addEventListener('click', ()=>{
+      const nav = document.querySelector('nav');
+      if(nav.style.display==='flex') nav.style.display='none'; else nav.style.display='flex';
+    });
+
+  </script></body>
+</html>
